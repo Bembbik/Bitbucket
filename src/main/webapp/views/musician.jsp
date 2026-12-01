@@ -1,18 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="jakarta.tags.core"%>
-<%@ page import="java.time.LocalDate"%>
-<%@ page import="domain.Musician"%>
 
-<%
-// Тестовые данные
-Musician m1 = new Musician(1L, "Меркьюри Фредди Фаррух", "Фредди Меркьюри", LocalDate.of(1946, 9, 5), "Великобритания");
-Musician m2 = new Musician(2L, "Гребенщиков Борис Борисович", "БГ", LocalDate.of(1953, 11, 27), "Россия");
-Musician m3 = new Musician(3L, "Цой Виктор Робертович", "Виктор Цой", LocalDate.of(1962, 6, 21), "СССР");
-Musician m4 = new Musician(4L, "Джонс Дэвид Роберт", "Дэвид Боуи", LocalDate.of(1947, 1, 8), "Великобритания");
-Musician[] musicians = new Musician[]{m1, m2, m3, m4};
-pageContext.setAttribute("musicians", musicians);
-%>
 <c:set var="ctx" value="${pageContext.request.contextPath}" />
 
 <!DOCTYPE html>
@@ -31,6 +20,9 @@ pageContext.setAttribute("musicians", musicians);
 </head>
 <body>
     <jsp:include page="/views/header.jsp" />
+    <c:if test="${not empty error}">
+        <div class="alert alert-danger m-3" role="alert"><c:out value="${error}" /></div>
+    </c:if>
     <main class="container-fluid">
         <div class="row justify-content-start">
             <div class="col-8 border bg-light px-4">
