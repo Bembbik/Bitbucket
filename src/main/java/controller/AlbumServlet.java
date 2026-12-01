@@ -53,7 +53,39 @@ public class AlbumServlet extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         request.setCharacterEncoding("UTF-8");
-        // сохранение данных формы в БД будет добавлено в следующих лабораторных работах
+        AlbumDbDAO dao = new AlbumDbDAO();
+
+        String title = request.getParameter("title");
+        String year = request.getParameter("releaseYear");
+        String tracks = request.getParameter("tracksCount");
+        String idMusician = request.getParameter("idMusician");
+
+        if (title == null || title.isBlank() || idMusician == null || idMusician.isBlank()) {
+            request.setAttribute("error", "Введите название альбома и выберите музыканта");
+            doGet(request, response);
+            return;
+        }
+
+        try {
+            Integer releaseYear = (year == null || year.isBlank()) ? null : Integer.valueOf(year.trim());
+            Integer tracksCount = (tracks == null || tracks.isBlank()) ? null : Integer.valueOf(tracks.trim());
+            // значение select — id музыканта, берём его напрямую
+            Album newAlbum = new Album();
+            newAlbum.setTitle(title.trim());
+            newAlbum.setReleaseYear(releaseYear);
+            newAlbum.setTracksCount(tracksCount);
+            newAlbum.setIdMusician(Long.valueOf(idMusician.trim()));
+
+            Long index = dao.insert(newAlbum);
+            System.out.println("Adding result: " + index);
+            response.sendRedirect(request.getContextPath() + "/album");
+            return;
+        } catch (NumberFormatException e) {
+            request.setAttribute("error", "Год выхода и количество композиций должны быть числами");
+        } catch (DAOException e) {
+            e.printStackTrace();
+            request.setAttribute("error", "Не удалось добавить альбом: " + e.getRootMessage());
+        }
         doGet(request, response);
     }
 }

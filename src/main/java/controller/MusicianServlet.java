@@ -1,6 +1,8 @@
 package controller;
 
 import java.io.IOException;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.List;
 
 import dao.MusicianDbDAO;
@@ -43,7 +45,33 @@ public class MusicianServlet extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         request.setCharacterEncoding("UTF-8");
-        // сохранение данных формы в БД будет добавлено в следующих лабораторных работах
+        MusicianDbDAO dao = new MusicianDbDAO();
+
+        String fullName = request.getParameter("fullName");
+        String pseudonym = request.getParameter("pseudonym");
+        String birth = request.getParameter("birthDate");
+        String country = request.getParameter("country");
+
+        if (fullName == null || fullName.isBlank()) {
+            request.setAttribute("error", "Введите ФИО музыканта");
+            doGet(request, response);
+            return;
+        }
+
+        try {
+            LocalDate birthDate = (birth == null || birth.isBlank()) ? null : LocalDate.parse(birth);
+            Musician newMusician = new Musician(fullName.trim(), pseudonym, birthDate, country);
+            Long index = dao.insert(newMusician);
+            System.out.println("Adding result: " + index);
+            // перенаправление, чтобы при обновлении страницы форма не отправлялась повторно
+            response.sendRedirect(request.getContextPath() + "/musician");
+            return;
+        } catch (DateTimeParseException e) {
+            request.setAttribute("error", "Неверный формат даты рождения");
+        } catch (DAOException e) {
+            e.printStackTrace();
+            request.setAttribute("error", "Не удалось добавить музыканта: " + e.getRootMessage());
+        }
         doGet(request, response);
     }
 }

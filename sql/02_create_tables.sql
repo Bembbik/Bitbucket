@@ -1,4 +1,4 @@
--- Лабораторная 1.13. Таблицы и тестовые данные (выполнять подключившись к БД music)
+
 SET client_encoding TO 'UTF8';
 
 DROP TABLE IF EXISTS albums, musicians;
