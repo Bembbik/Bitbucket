@@ -47,9 +47,10 @@
                                 <td>${album.releaseYear}</td>
                                 <td>${album.tracksCount}</td>
                                 <td>${album.musician.pseudonym}</td>
-                                <td width="20"><a href="#" role="button" class="btn btn-outline-primary">
+                                <td width="20"><a href="${ctx}/editalbum?id=${album.id}" role="button" class="btn btn-outline-primary">
                                         <img alt="Редактировать" src="${ctx}/images/icon-edit.png"></a></td>
-                                <td width="20"><a href="#" role="button" class="btn btn-outline-primary">
+                                <td width="20"><a href="${ctx}/deletealbum?id=${album.id}" role="button" class="btn btn-outline-primary"
+                                        onclick="return confirm('Удалить альбом с кодом: ${album.id}?')">
                                         <img alt="Удалить" src="${ctx}/images/icon-delete.png"></a></td>
                             </tr>
                         </c:forEach>

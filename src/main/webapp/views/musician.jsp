@@ -47,9 +47,10 @@
                                 <td>${musician.pseudonym}</td>
                                 <td>${musician.birthDateText}</td>
                                 <td>${musician.country}</td>
-                                <td width="20"><a href="#" role="button" class="btn btn-outline-primary">
+                                <td width="20"><a href="${ctx}/editmusician?id=${musician.id}" role="button" class="btn btn-outline-primary">
                                         <img alt="Редактировать" src="${ctx}/images/icon-edit.png"></a></td>
-                                <td width="20"><a href="#" role="button" class="btn btn-outline-primary">
+                                <td width="20"><a href="${ctx}/deletemusician?id=${musician.id}" role="button" class="btn btn-outline-primary"
+                                        onclick="return confirm('Удалить музыканта с кодом: ${musician.id}?')">
                                         <img alt="Удалить" src="${ctx}/images/icon-delete.png"></a></td>
                             </tr>
                         </c:forEach>
