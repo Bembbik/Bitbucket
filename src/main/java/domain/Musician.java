@@ -1,6 +1,7 @@
 package domain;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 /**
  * Класс данных о музыканте
@@ -70,6 +71,11 @@ public class Musician {
 
     public void setBirthDate(LocalDate birthDate) {
         this.birthDate = birthDate;
+    }
+
+    /** Дата рождения в формате дд.мм.гггг (для отображения в JSP). */
+    public String getBirthDateText() {
+        return birthDate == null ? "" : birthDate.format(DateTimeFormatter.ofPattern("dd.MM.yyyy"));
     }
 
     public String getCountry() {
